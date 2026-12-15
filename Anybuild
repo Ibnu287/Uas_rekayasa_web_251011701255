@@ -1,3 +1,4 @@
+
 load("//anybuild/tools:laravel.bzl", "laravel_build", "laravel_config", "laravel_serve")
 
 config = laravel_config(
@@ -10,12 +11,16 @@ config = laravel_config(
     composer_build_script = "post-update-cmd",
     php_version = "8.3.29",
     php_public_dir = "public",
+)
+
+build = laravel_build(config)
+
+laravel_serve(
+    config,
+    build,
+    name = "uas-rekayasa-web-251011701255",
     commands = {
         "start": "php -S 0.0.0.0:8080 -t public",
         "after_deploy": "php artisan migrate --force",
     },
 )
-
-build = laravel_build(config)
-
-laravel_serve(config, build, name = "uas-rekayasa-web-251011701255")
