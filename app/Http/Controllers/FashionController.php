@@ -4,7 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Fashion;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\File;
 
 class FashionController extends Controller
 {
@@ -42,8 +43,15 @@ class FashionController extends Controller
             'brand' => 'required|string|max:100',
         ]);
 
-        $validated['gambar'] = $request->file('gambar')
-            ->store('fashions', 'public');
+        $folder = public_path('fashions');
+        File::ensureDirectoryExists($folder);
+
+        $file = $request->file('gambar');
+        $filename = Str::uuid() . '.' . $file->getClientOriginalExtension();
+
+        $file->move($folder, $filename);
+
+        $validated['gambar'] = 'fashions/' . $filename;
 
         Fashion::create($validated);
 
@@ -72,10 +80,21 @@ class FashionController extends Controller
         ]);
 
         if ($request->hasFile('gambar')) {
-            Storage::disk('public')->delete($fashion->gambar);
+            $folder = public_path('fashions');
+            File::ensureDirectoryExists($folder);
 
-            $validated['gambar'] = $request->file('gambar')
-                ->store('fashions', 'public');
+            $file = $request->file('gambar');
+            $filename = Str::uuid() . '.' . $file->getClientOriginalExtension();
+
+            $file->move($folder, $filename);
+
+            $oldImage = public_path($fashion->gambar);
+
+            if (File::exists($oldImage)) {
+                File::delete($oldImage);
+            }
+
+            $validated['gambar'] = 'fashions/' . $filename;
         }
 
         $fashion->update($validated);
@@ -86,7 +105,11 @@ class FashionController extends Controller
 
     public function destroy(Fashion $fashion)
     {
-        Storage::disk('public')->delete($fashion->gambar);
+        $image = public_path($fashion->gambar);
+
+        if (File::exists($image)) {
+            File::delete($image);
+        }
 
         $fashion->delete();
 
