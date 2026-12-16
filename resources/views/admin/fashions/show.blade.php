@@ -9,12 +9,12 @@
 
     <div class="row g-4">
 
-        <div class="col-md-4">
-            <img
-                src="{{ asset('storage/'.$fashion->gambar) }}"
-                class="img-fluid"
-                style="width:100%;max-height:400px;object-fit:cover">
-        </div>
+            <div class="col-md-4">
+                <img
+                    src="{{ asset($fashion->gambar) }}"
+                    class="img-fluid"
+                    style="width:100%;max-height:400px;object-fit:cover">
+            </div>
 
         <div class="col-md-8">
             <h3>{{ $fashion->nama_item }}</h3>

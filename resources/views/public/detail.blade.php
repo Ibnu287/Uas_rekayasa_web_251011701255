@@ -7,13 +7,13 @@
 <section class="container py-5">
     <div class="row align-items-center g-5">
 
-        <div class="col-md-6">
-            <img
-                src="{{ asset('storage/'.$fashion->gambar) }}"
-                class="img-fluid"
-                alt="{{ $fashion->nama_item }}"
-                style="width:100%;max-height:600px;object-fit:cover">
-        </div>
+                <div class="col-md-6">
+                    <img
+                        src="{{ asset($fashion->gambar) }}"
+                        class="img-fluid"
+                        alt="{{ $fashion->nama_item }}"
+                        style="width:100%;max-height:600px;object-fit:cover">
+                </div>
 
         <div class="col-md-6">
             <p class="text-uppercase small text-secondary">

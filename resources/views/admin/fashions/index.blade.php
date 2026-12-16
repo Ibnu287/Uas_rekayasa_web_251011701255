@@ -49,13 +49,12 @@
                     <tr>
                         <td>{{ $fashion->id }}</td>
 
-                        <td>
+                        <<td>
                             <img
-                                src="{{ asset('storage/'.$fashion->gambar) }}"
+                                src="{{ asset($fashion->gambar) }}"
                                 width="55" height="65"
                                 style="object-fit:cover">
                         </td>
-
                         <td>{{ $fashion->nama_item }}</td>
                         <td>{{ $fashion->ukuran }}</td>
                         <td>{{ $fashion->warna }}</td>

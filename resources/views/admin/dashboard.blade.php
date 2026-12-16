@@ -57,9 +57,9 @@
             <tbody>
                 @forelse($latestFashions as $fashion)
                     <tr>
-                        <td>
+                        <<td>
                             <img
-                                src="{{ asset('storage/'.$fashion->gambar) }}"
+                                src="{{ asset($fashion->gambar) }}"
                                 width="50" height="60"
                                 style="object-fit:cover">
                         </td>

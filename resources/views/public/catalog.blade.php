@@ -26,7 +26,7 @@
             <div class="col-6 col-md-4 col-lg-3">
                 <div class="card fashion-card h-100">
                     <img
-                        src="{{ asset('storage/'.$fashion->gambar) }}"
+                        src="{{ asset($fashion->gambar) }}"
                         alt="{{ $fashion->nama_item }}">
 
                     <div class="card-body">

@@ -16,15 +16,14 @@
         @csrf
         @method('PUT')
 
-        <div class="mb-3">
-            <label class="form-label">Current Image</label>
-            <br>
-            <img
-                src="{{ asset('storage/'.$fashion->gambar) }}"
-                width="150" height="170"
-                style="object-fit:cover">
-        </div>
-
+            <div class="mb-3">
+                <label class="form-label">Current Image</label>
+                <br>
+                <img
+                    src="{{ asset($fashion->gambar) }}"
+                    width="150" height="170"
+                    style="object-fit:cover">
+            </div>
         <div class="mb-3">
             <label class="form-label">Change Image (Optional)</label>
             <input type="file" name="gambar"
